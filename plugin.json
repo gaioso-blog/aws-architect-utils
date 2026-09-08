@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "aws-architect-utils",
+  "version": "1.0.0",
+  "description": "AWS architecture expert with pricing estimates, Well-Architected reviews, ADRs, diagrams, security assessments, cost optimization, and migration planning.",
+  "author": {
+    "name": "João Gaioso",
+    "url": "https://github.com/gaioso-blog"
+  },
+  "keywords": [
+    "aws",
+    "well-architected",
+    "pricing-estimate",
+    "aws-architecture-diagram",
+    "cost-optimization",
+    "cloud-migration",
+    "security-assessment"
+  ],
+  "homepage": "https://github.com/gaioso-blog/aws-architect-utils",
+  "repository": "https://github.com/gaioso-blog/aws-architect-utils",
+  "license": "MIT"
+}
