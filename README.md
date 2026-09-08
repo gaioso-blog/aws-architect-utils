@@ -31,7 +31,7 @@ AWS architecture expert power for Kiro. Brings pricing estimates, Well-Architect
 - **Python + uv/uvx** — for the AWS Pricing API MCP
   - Install: `curl -LsSf https://astral.sh/uv/install.sh | sh`
 - **AWS credentials** configured (`~/.aws/credentials` or environment variables)
-  - Minimum permissions: `pricing:GetProducts`, `pricing:DescribeServices`
+  - Minimum permissions: `pricing:*` (covers `GetProducts`, `DescribeServices`, `ListPriceLists`, `GetPriceListFileUrl`)
 
 ## Installation
 
@@ -54,9 +54,14 @@ Then in Kiro IDE: Powers panel → Add Custom Power → Local Directory → sele
 
 ## How it activates
 
-The power activates automatically when your conversation contains any of the trigger keywords — `aws`, `architecture`, `pricing`, `cost`, `ec2`, `lambda`, `terraform`, `well-architected`, and many more (see `plugin.json` for the full list).
+Skills activate automatically based on the intent of your message — each skill's description includes a "Use when..." trigger that the agent matches against your request. You don't need to do anything special.
 
-You don't need to do anything special. Mention "I want to estimate the cost of a serverless API" and the pricing tools load. Mention "let's do a WA review" and the review skill activates.
+- Mention "estimate the cost of a serverless API" → `pricing-estimate` skill activates
+- Mention "do a Well-Architected review" → `wa-review` skill activates
+- Mention "create a draw.io diagram" → `aws-architecture-diagram` skill activates
+- Mention "assess my AWS security posture" → `security-assessment` skill activates
+
+The keywords in `plugin.json` (`aws`, `well-architected`, `pricing-estimate`, `aws-architecture-diagram`, `cost-optimization`, `cloud-migration`, `security-assessment`) are used for **discovery and search** in the Powers directory — not for chat activation.
 
 ## Usage examples
 
