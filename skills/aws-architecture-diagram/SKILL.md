@@ -38,17 +38,33 @@ Generate a draw.io (.drawio) XML file representing an AWS architecture diagram.
 - Set `dx="2800" dy="1600"` for proper viewport
 - Always include a title block as the first element after the background:
 ```xml
-<mxCell value="&lt;b&gt;Diagram Title&lt;/b&gt;&lt;br&gt;Author | Date | Version" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=14;spacing=8;" vertex="1" parent="1">
+<mxCell value="&lt;b&gt;Diagram Title&lt;/b&gt;&lt;br&gt;Author | Date | Version" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=14;spacing=8;fontFamily=Comic Sans MS;" vertex="1" parent="1">
   <mxGeometry x="40" y="30" width="420" height="60" as="geometry" />
 </mxCell>
 ```
 
 ### Icon Style
-- Icons are from draw.io's built-in `mxgraph.aws4` stencil library — the **official AWS Architecture Icons** (https://aws.amazon.com/architecture/icons/, updated quarterly)
+- Icons are from draw.io's built-in `mxgraph.aws4` stencil library — updated to the **AWS 2026 notation** (draw.io ships this as part of the `aws4` library; no separate library name needed)
 - Icon size: **78x78px** for main services, **65x65px** for secondary
 - Use `sketch=0` on all icons
 - Use `strokeColor=#ffffff` on all AWS service icons
-- Font size: **12px** for labels
+- Font: **Comic Sans MS** on all elements — labels, title block, edge labels, group labels
+- Font size: **12px** for labels, **14px** for title block
+
+**AWS 2026 notable new icons (use these instead of older equivalents):**
+- `bedrock_agentcore` — Bedrock AgentCore (AI category, fillColor=#01A88D)
+- `nova2` — Amazon Nova (AI category, fillColor=#01A88D)
+- `security_agent` — Security Agent (Security category, fillColor=#DD344C)
+- `security_incident_response` — Security Incident Response (Security category, fillColor=#DD344C)
+- `s3_vectors` — S3 Vectors (Storage category, fillColor=#7AA116)
+- `s3_tables` — S3 Tables (Storage category, fillColor=#7AA116)
+- `finops_agent` — FinOps Agent (Cloud Financial Management, fillColor=#7AA116)
+- `devops_agent` — DevOps Agent (Management, fillColor=#E7157B)
+- `partner_central` — Partner Central (Management, fillColor=#E7157B)
+- `gamelift_streams` — GameLift Streams (Games, fillColor=#8C4FFF)
+
+**Retired icons — NEVER use these (they exist in stencils for backward compat only):**
+- `quicksight`, `kinesis_data_analytics`, `quantum_ledger_database` (use `timestream` instead), `opsworks`, `robomaker`, `sumerian`, `worklink`, `appstream_20`, `eks_cloud`, `outposts_family`, `snowcone`, `snowmobile` (storage), `vmware_cloud_on_aws`
 
 ### Edge Style — CRITICAL FOR CLEAN DIAGRAMS
 
@@ -66,7 +82,7 @@ edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;s
 
 **Edge label positioning (prevents overlap with icons):**
 ```xml
-<mxCell value="Label" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;labelBackgroundColor=#F5F5F5;fontSize=11;" edge="1" source="a" target="b" parent="1">
+<mxCell value="Label" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;labelBackgroundColor=#F5F5F5;fontSize=11;fontFamily=Comic Sans MS;" edge="1" source="a" target="b" parent="1">
   <mxGeometry relative="1" as="geometry" />
 </mxCell>
 ```
@@ -179,12 +195,13 @@ After generating the .drawio file, also generate a markdown guide:
 
 ### Validation Step
 After generating XML, mentally verify:
-1. Every `resIcon=` value exists in the reference files
+1. Every `resIcon=` value exists in the reference files and is NOT in the retired icons list
 2. Service-level icons have `strokeColor=#ffffff`
 3. Resource-level icons have `strokeColor=none`
 4. No XML comments present
 5. All cell IDs are unique
 6. Every edge has `<mxGeometry relative="1" as="geometry" />`
+7. All text elements (labels, title, edge labels, group labels) include `fontFamily=Comic Sans MS;` in their style
 
 ### Output
 - Save with descriptive filename ending in `.drawio`
