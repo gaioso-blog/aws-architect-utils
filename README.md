@@ -28,7 +28,7 @@ Um Power é um pacote instalável que ensina o Kiro a executar um trabalho espec
 
 | Peça | O que é | Neste Power |
 |---|---|---|
-| **Skills** | Instruções em Markdown (`SKILL.md`) que descrevem *como* executar uma tarefa passo a passo | 11 skills de arquitetura AWS |
+| **Skills** | Instruções em Markdown (`SKILL.md`) que descrevem *como* executar uma tarefa passo a passo | 12 skills de arquitetura AWS |
 | **Servidores MCP** | Ferramentas externas que o Kiro pode chamar (APIs, calculadoras, fontes de dados) | 2 servidores de preços AWS |
 | **Manifesto** | Metadados usados para descoberta (`plugin.json`) | Nome, versão, palavras-chave, licença |
 
@@ -58,6 +58,7 @@ Na prática: em vez de escrever um prompt longo como "aja como um Solutions Arch
 | `sustainability-optimization` | Reduz a pegada de carbono com eficiência de recursos, Graviton e serviços gerenciados |
 | `aws-architecture-diagram` | Gera diagramas `.drawio` com ícones oficiais da AWS e um guia complementar em markdown |
 | `well-architected-principles` | Princípios centrais do Well-Architected aplicados a qualquer revisão ou desenho de arquitetura |
+| `wa-guardrails` | Gera controles preventivos e detectivos (regras do AWS Config, SCPs, alarmes, checks de IaC) para manter a carga de trabalho alinhada ao Well-Architected |
 
 ## Pré-requisitos
 
@@ -180,6 +181,10 @@ Identifica formas de reduzir o impacto ambiental (right-sizing, Graviton, servi�
 ### `well-architected-principles`: princípios
 Normalmente não é chamada isoladamente. Fornece a base do Well-Architected que as outras skills aplicam em revisões e desenhos.
 
+### `wa-guardrails`: guardrails
+Transforma os achados de uma revisão em controles contínuos: checks de IaC no CI (CDK Aspects, cfn-guard, OPA), regras do AWS Config, SCPs e alarmes. Cada controle cita a boa prática do Well-Architected que aplica e é marcado como preventivo ou detectivo. A skill sugere começar em modo de aviso antes de bloquear.
+> "Gere guardrails para impedir buckets S3 sem criptografia e bancos sem Multi-AZ no meu projeto Terraform"
+
 ## Combinando skills: fluxos de exemplo
 
 **Desenhar um sistema novo**
@@ -217,6 +222,7 @@ aws-architect-utils/
     ├── migration-readiness/SKILL.md
     ├── sustainability-optimization/SKILL.md
     ├── well-architected-principles/SKILL.md
+    ├── wa-guardrails/SKILL.md
     └── aws-architecture-diagram/
         ├── SKILL.md
         └── references/                      # Arquivos de referência de ícones AWS para draw.io

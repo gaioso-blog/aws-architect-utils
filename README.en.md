@@ -26,7 +26,7 @@ A Power is an installable package that teaches Kiro how to do a specific job. It
 
 | Piece | What it is | In this Power |
 |---|---|---|
-| **Skills** | Markdown instructions (`SKILL.md`) that describe *how* to carry out a task step by step | 11 AWS architecture skills |
+| **Skills** | Markdown instructions (`SKILL.md`) that describe *how* to carry out a task step by step | 12 AWS architecture skills |
 | **MCP servers** | External tools Kiro can call (APIs, calculators, data sources) | 2 AWS pricing servers |
 | **Manifest** | Metadata used for discovery (`plugin.json`) | Name, version, keywords, license |
 
@@ -56,6 +56,7 @@ In practice: instead of writing a long prompt like "act as an AWS Solutions Arch
 | `sustainability-optimization` | Reduces carbon footprint through resource efficiency, Graviton, and managed services |
 | `aws-architecture-diagram` | Generates `.drawio` diagrams with official AWS icons plus a companion markdown guide |
 | `well-architected-principles` | Core Well-Architected principles applied to any architecture review or design |
+| `wa-guardrails` | Generates preventive and detective controls (AWS Config rules, SCPs, alarms, IaC checks) to keep a workload aligned with Well-Architected |
 
 ## Prerequisites
 
@@ -176,6 +177,10 @@ Identifies ways to reduce environmental impact (right-sizing, Graviton, managed 
 ### `well-architected-principles`: principles
 Not usually called on its own. It provides the Well-Architected foundation that the other skills apply during reviews and designs.
 
+### `wa-guardrails`: guardrails
+Turns the findings of a review into ongoing controls: IaC checks in CI (CDK Aspects, cfn-guard, OPA), AWS Config rules, SCPs, and alarms. Each control cites the Well-Architected best practice it enforces and is labeled preventive or detective. The skill recommends starting in warn mode before blocking.
+> "Generate guardrails to prevent unencrypted S3 buckets and databases without Multi-AZ in my Terraform project"
+
 ## Combining skills: example workflows
 
 **Design a new system**
@@ -220,6 +225,7 @@ aws-architect-utils/
     ├── migration-readiness/SKILL.md
     ├── sustainability-optimization/SKILL.md
     ├── well-architected-principles/SKILL.md
+    ├── wa-guardrails/SKILL.md
     └── aws-architecture-diagram/
         ├── SKILL.md
         └── references/                      # AWS icon reference files for draw.io
