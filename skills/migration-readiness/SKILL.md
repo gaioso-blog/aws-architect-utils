@@ -126,6 +126,8 @@ Rate each risk by **Impact** (Minor: schedule slip / Moderate: significant rewor
 
 ## Step 6: Produce the assessment
 
+The final report must stand on its own. Include every section of the template, even if the discovery step already showed some of them, and keep the Summary first.
+
 Output:
 
 ```markdown
