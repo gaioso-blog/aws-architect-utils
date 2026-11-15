@@ -136,6 +136,7 @@ If the user wants a pricing estimate, activate the `pricing-estimate` skill to b
 
 - Always assess trade-offs. Cost optimization must not introduce reliability risk without saying so.
 - Never turn uncertainty into a savings claim. Items that need real utilization data go under Cannot Determine, with Compute Optimizer or Cost Explorer as the way to resolve them.
+- Cite a list price only with its source and date, or mark it as "to be confirmed". Do not quote prices from memory as facts.
 - Do not manufacture findings for an already efficient workload.
 - Match the effort to the spend. A small workload does not justify a multi-week redesign for a few dollars.
 - Acknowledge strengths. A cost-efficient workload should feel validated, not only criticized.
