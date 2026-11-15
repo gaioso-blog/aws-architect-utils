@@ -4,7 +4,7 @@ description: "Apply AWS Well-Architected Framework principles when reviewing arc
 license: "MIT"
 metadata:
   author: "João Gaioso"
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Well-Architected Framework Principles
@@ -53,6 +53,17 @@ Do not skip pillars even if the user's focus is narrow — cross-pillar trade-of
 - Sustainability focus → use `sustainability-optimization` skill
 - Migration planning → use `migration-readiness` skill
 - Architecture decision → use `architecture-decision-record` skill
+- Cost estimate or price quote → use `pricing-estimate` skill
+- Architecture diagram → use `aws-architecture-diagram` skill
+
+Routing rules:
+1. **Specificity wins.** If the request clearly maps to one pillar, use that pillar's skill, even if the user says "review".
+2. **Explicit overrides.** If the user names a skill, use it.
+3. **Cross-pillar goes to `wa-review`.** If the request spans three or more pillars, or says "full", "comprehensive", or "all pillars", use the full review.
+4. **Ambiguity → ask about the topic, not the tool.** If two skills fit equally, ask which aspect matters most (for example, "security or cost first?") instead of asking which skill to use.
+5. **No clear match.** Apply the design principles below as general guidance.
+
+When the user's intent is clear, route immediately. Say briefly why ("I'll focus on security since you mentioned IAM and encryption").
 
 ### 3. Apply design principles to all proposals
 
@@ -79,6 +90,8 @@ For each finding identified during any review:
 
 Prioritize by: **business impact × effort to remediate**. Address HRIs first, then MRIs, then improvements.
 
+Base every finding on evidence: a file and line, a configuration value, or something the user stated. Absence of information is not evidence of absence. When a control cannot be verified, mark it **Cannot Determine** with no severity, and say what would resolve it. Never turn uncertainty into a High Risk Issue.
+
 ### 5. Acknowledge trade-offs explicitly
 
 Every architectural decision involves trade-offs. Always surface them:
@@ -98,6 +111,16 @@ When delivering findings or recommendations:
 - Include "Why it matters" for each finding
 - Provide a concrete next step with specific AWS services for each recommendation
 - Reference the relevant WA Lens if applicable
+
+## Working Across Skills
+
+Well-Architected work follows a cycle: **assess** (`wa-review` or a pillar skill), **remediate** (fix the gaps, record decisions with `architecture-decision-record`), then **validate** (re-run the assessment). When a skill finishes and reveals gaps in another pillar, suggest the matching skill as a follow-up.
+
+Carry context between skills in the same session:
+- Reuse the workload name, business criticality, compliance requirements, and code paths already provided. Do not ask again.
+- If a previous skill already inventoried the infrastructure, reuse that inventory instead of rediscovering it.
+- If the user shares an earlier review or architecture document, extract context from it to skip redundant questions.
+- Group related questions into one message instead of asking them one at a time.
 
 ## Common Workflows
 
