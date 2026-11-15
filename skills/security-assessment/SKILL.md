@@ -136,6 +136,10 @@ Output:
 
 For Critical and High findings, the **Fix:** snippet is minimal and ready to copy. Use the workload's IaC dialect, or AWS CLI commands when there is no IaC. It appears in the report only. Do not apply it to the user's code.
 
+## Step 8: Offer follow-up
+
+After delivering the report, offer to turn the Critical and High findings into ongoing controls (IaC checks in CI, Config rules, SCPs) with the `wa-guardrails` skill, so the same gaps cannot return.
+
 ## Calibration Guidance
 
 - TLS below 1.2 is always Critical. Weak ciphers are always High.

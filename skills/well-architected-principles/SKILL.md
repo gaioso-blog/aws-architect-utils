@@ -55,6 +55,7 @@ Do not skip pillars even if the user's focus is narrow — cross-pillar trade-of
 - Architecture decision → use `architecture-decision-record` skill
 - Cost estimate or price quote → use `pricing-estimate` skill
 - Architecture diagram → use `aws-architecture-diagram` skill
+- Prevent regressions, enforce best practices in CI, detect drift → use `wa-guardrails` skill
 
 Routing rules:
 1. **Specificity wins.** If the request clearly maps to one pillar, use that pillar's skill, even if the user says "review".

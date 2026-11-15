@@ -139,6 +139,7 @@ After delivering the report, offer:
 > - Deep-dive into a specific pillar? (e.g., `security-assessment`, `reliability-improvement-plan`, `cost-optimization-audit`)
 > - Create an implementation plan for a specific finding?
 > - Generate IaC templates to remediate an issue?
+> - Turn the High Risk findings into ongoing controls with the `wa-guardrails` skill?
 > - Record a decision as an ADR with the `architecture-decision-record` skill?
 > - Draw the architecture with the `aws-architecture-diagram` skill?
 
