@@ -4,7 +4,7 @@ description: "Perform a full AWS Well-Architected Framework review of a workload
 license: "MIT"
 metadata:
   author: "João Gaioso"
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Well-Architected Review
@@ -23,12 +23,19 @@ Ask the user to describe the workload:
 > What workload would you like me to review? Please share:
 > - **Workload name** and brief description
 > - **Architecture diagram or description** (services, data flows, integrations)
+> - **Code or IaC to analyze** (CDK, CloudFormation, Terraform, SAM, CI/CD configs), if available
 > - **Business criticality** (revenue-generating, internal tool, compliance-sensitive, etc.)
 > - **Current pain points** (optional — anything you already know is problematic)
 
-If the user has already provided architecture details, skip the prompt and proceed.
+If the user has already provided architecture details, skip the prompt and proceed. Do not ask for code when the description is enough for a meaningful review.
 
-## Step 2: Identify applicable lens
+## Step 2: Discover evidence and identify applicable lens
+
+If code or IaC is available, analyze it before evaluating: resources and their configuration (IAM, encryption, network, multi-AZ, backups, scaling), deployment pipelines, and monitoring. Record the file path and line for anything you will cite. Note the primary IaC dialect (CDK, CloudFormation, Terraform, SAM).
+
+---STOP---
+**Checkpoint** (only when you analyzed code or IaC): present a short summary of what you found (resources, patterns, scope analyzed) and ask whether to proceed with the evaluation or adjust the scope. Do NOT continue until the user confirms. When the workload was only described verbally, skip this checkpoint.
+---
 
 Determine if a specialized WA Lens applies:
 - SaaS, Serverless, Data Analytics, Machine Learning, IoT, SAP, Games, Financial Services, Healthcare, etc.
@@ -69,13 +76,22 @@ For each of the six pillars, assess the workload against key best practices:
 - Are managed services used where possible?
 - Is data lifecycle managed? (tiering, expiration, compression)
 
+### Evidence rule
+
+Base every finding on explicit evidence: a file and line, a configuration value, or something the user stated. Absence of information is not evidence of absence. If the description or code does not cover a control, do not report it as missing. Mark it **Cannot Determine** and state what would resolve it (an artifact, metric, or interview answer).
+
 ## Step 4: Classify findings
 
 For each finding, assign:
 - **Severity**: 🔴 High Risk Issue (HRI) | 🟡 Medium Risk Issue (MRI) | 🟢 Improvement opportunity
 - **Pillar**: Which pillar it belongs to
+- **Evidence**: File and line, configuration, or the user's statement
 - **Impact**: What could go wrong if not addressed
 - **Effort**: Low / Medium / High to remediate
+
+Leave severity blank for **Cannot Determine** items. Never turn uncertainty into a High Risk Issue.
+
+Flag cross-pillar trade-offs where a recommendation in one pillar affects another (e.g., multi-AZ raises cost, stricter encryption affects performance).
 
 ## Step 5: Produce the report
 
@@ -88,16 +104,23 @@ Output a structured report:
 - **Date**: {date}
 - **Pillars reviewed**: 6/6
 - **Lens applied**: {lens or "General"}
-- **Findings**: {X} HRI, {Y} MRI, {Z} Improvements
+- **Findings**: {X} HRI, {Y} MRI, {Z} Improvements, {W} Cannot Determine
+- **Strengths**: {2-3 things the workload already does well}
 
 ## High Risk Issues
-{For each HRI: description, impact, recommendation, effort, AWS services to use}
+{For each HRI: description, evidence, impact, recommendation, effort, AWS services to use, and a short **Fix:** snippet}
 
 ## Medium Risk Issues
-{For each MRI: description, impact, recommendation, effort}
+{For each MRI: description, evidence, impact, recommendation, effort}
 
 ## Improvement Opportunities
 {For each improvement: description, benefit, recommendation}
+
+## Cannot Determine
+{For each: the control, why it is unclear, and the artifact or answer needed to decide}
+
+## Cross-Pillar Trade-offs
+{Only if relevant}
 
 ## Prioritized Remediation Plan
 {Ordered list of actions by impact and effort}
@@ -106,12 +129,23 @@ Output a structured report:
 {Concrete actions the team should take}
 ```
 
+For each HRI, the **Fix:** snippet is minimal and ready to copy. Use the workload's IaC dialect from Step 2, or AWS CLI commands when there is no IaC. It appears in the report only. Do not apply it to the user's code.
+
 ## Step 6: Offer follow-up
 
 After delivering the report, offer:
 
 > Would you like me to:
-> - Deep-dive into any specific pillar?
+> - Deep-dive into a specific pillar? (e.g., `security-assessment`, `reliability-improvement-plan`, `cost-optimization-audit`)
 > - Create an implementation plan for a specific finding?
 > - Generate IaC templates to remediate an issue?
-> - Compare alternative approaches for a recommendation?
+> - Record a decision as an ADR with the `architecture-decision-record` skill?
+> - Draw the architecture with the `aws-architecture-diagram` skill?
+
+## Calibration Guidance
+
+- A workload with multi-AZ, encryption, CI/CD with rollback, monitoring, and auto-scaling is mature. Most findings should be improvements, not High Risk.
+- Do not manufacture High Risk findings for a well-built workload. Accuracy matters more than alarm.
+- For low or standard criticality, accept simpler architectures (single-region is fine for an internal tool). For critical workloads, apply stricter standards (multi-region DR, tested failover, tight RTO/RPO).
+- Every finding needs concrete evidence. No generic recommendations without backing.
+- Acknowledge strengths. A mature workload should feel validated, not only criticized.
