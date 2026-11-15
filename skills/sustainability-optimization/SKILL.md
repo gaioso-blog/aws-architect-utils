@@ -4,7 +4,7 @@ description: "Assess a workload's environmental sustainability posture against t
 license: "MIT"
 metadata:
   author: "João Gaioso"
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Sustainability Optimization Assessment
@@ -22,11 +22,16 @@ Ask the user:
 
 > What workload would you like me to assess for sustainability? Please share:
 > - **Architecture overview** (compute, storage, database, networking services)
+> - **Code or IaC to analyze** (instance types, lifecycle policies, log retention, Dockerfiles, CI/CD configs), if available
 > - **Utilization patterns** (average CPU/memory utilization, traffic patterns, idle periods)
 > - **Region selection rationale** (proximity to users, compliance, or legacy?)
 > - **Sustainability goals** (optional — organizational carbon targets, reporting requirements)
 
-If context is already provided, proceed directly.
+If context is already provided, proceed directly. If code or IaC is available, analyze it and record the file and line for anything you will cite. Then present a short summary of what you found and wait for the user to confirm before assessing. Skip this checkpoint when the workload was only described verbally.
+
+### Evidence rule
+
+Base every finding on explicit evidence: a file and line, a configuration value, a metric, or something the user stated. Absence of information is not evidence of absence. Actual utilization usually needs CloudWatch or Compute Optimizer data. When the evidence is not available, mark it **Cannot Determine** and state what data would resolve it.
 
 ## Step 2: Assess resource utilization
 
@@ -45,16 +50,18 @@ Assess:
 - **Serverless adoption** — Could provisioned compute be replaced with Lambda, Fargate, or Aurora Serverless to scale to zero?
 - **Managed services** — Are there self-managed workloads (Kafka, Elasticsearch, Redis) that could use managed equivalents with better utilization?
 - **Graviton adoption** — Are ARM-based instances used where supported? (better performance per watt)
-- **Async patterns** — Are synchronous processes that could be event-driven identified? (reduces idle waiting)
+- **Instance generation** — Are older generations in use (m4, t2) where newer ones (m7g, t4g) are more efficient?
+- **Async patterns** — Are synchronous or polling processes that could be event-driven identified? (reduces idle compute)
 - **Batch optimization** — Are batch jobs scheduled during low-carbon grid periods? Are they right-sized?
 
 ## Step 4: Assess data management practices
 
 Evaluate:
 
-- **Data lifecycle** — Are retention policies defined and enforced? Is cold data moved to Glacier/Deep Archive?
-- **Data deduplication** — Is redundant data storage eliminated?
-- **Compression** — Are stored and transferred payloads compressed?
+- **Data lifecycle** — Are retention policies defined and enforced? Is cold data moved to Glacier/Deep Archive? Do S3 buckets lack lifecycle rules?
+- **Log and backup retention** — Are CloudWatch log groups set to never expire? Is backup retention beyond 90 days justified by compliance?
+- **Expiration** — Is DynamoDB TTL used for temporal data? Are old snapshots cleaned up?
+- **Deduplication and compression** — Is redundant data eliminated, and are stored and transferred payloads compressed?
 - **Tiered storage** — Is Intelligent-Tiering used for unpredictable access patterns?
 - **Data proximity** — Is data stored close to where it's processed?
 
@@ -62,11 +69,11 @@ Evaluate:
 
 Assess:
 
-- **Scale-to-zero** — Can non-production environments shut down outside business hours?
+- **Scale-to-zero** — Can non-production environments shut down outside business hours? Do they run 24/7 at production scale?
 - **Scheduled scaling** — Are predictable low-traffic periods handled with reduced capacity?
 - **Right-sizing cadence** — How often are instance types and sizes reviewed?
 - **Spot Instances** — Are fault-tolerant workloads using Spot for better resource pooling?
-- **Region-aware scheduling** — Are flexible workloads routed to regions with lower carbon intensity?
+- **Region-aware scheduling** — Are flexible workloads routed to regions with lower carbon intensity? Do not recommend a region change without weighing latency and data residency.
 
 ## Step 6: Assess software and code efficiency
 
@@ -74,11 +81,19 @@ Evaluate:
 
 - **Algorithmic efficiency** — Are there known inefficient algorithms or unnecessary computation?
 - **Caching** — Does caching reduce redundant computation and data retrieval?
-- **Payload optimization** — Are API responses, assets, and transfers minimized?
+- **Payload optimization** — Are API responses, assets, and transfers minimized? Are there chatty APIs or individual calls where batch operations exist?
 - **Framework efficiency** — Are lightweight runtimes used where possible? (compiled languages vs interpreted for compute-heavy tasks)
 - **Client impact** — Is downstream device energy considered? (page weight, client-side computation)
 
-## Step 7: Produce findings
+## Step 7: Assess development and deployment efficiency
+
+When container, CI/CD, or environment configuration is available, check:
+- Large container images without multi-stage builds
+- CI/CD pipelines without dependency or layer caching, or running full builds where incremental builds would work
+- Test and preview environments without automatic teardown or TTL
+- Artifact and image repositories without retention and cleanup rules
+
+## Step 8: Produce findings
 
 Output:
 
@@ -88,10 +103,11 @@ Output:
 ## Summary
 - **Estimated utilization efficiency**: {percentage}
 - **Key waste areas**: {top 2-3}
-- **Findings**: {X} High Impact, {Y} Medium Impact, {Z} Improvements
+- **Findings**: {X} High Impact, {Y} Medium Impact, {Z} Improvements, {W} Cannot Determine
+- **Strengths**: {2-3 things already efficient}
 
 ## High-Impact Findings
-{Each: what's wasteful, estimated carbon/resource impact, how to fix, effort required}
+{Each: what's wasteful, evidence (file:line, metric, or user statement), estimated carbon/resource impact, how to fix, effort required}
 
 ## Optimization Opportunities
 
@@ -109,6 +125,12 @@ Output:
 ### Scheduling & Scaling
 {Each: current behavior, optimized behavior, resource hours saved}
 
+### Development & Deployment
+{Each: current practice, optimized practice, expected benefit}
+
+## Cannot Determine
+{Each: the item, why it is unclear, and the data needed to decide (e.g., Compute Optimizer recommendations)}
+
 ## Sustainability Scorecard
 | Domain | Score | Key Gap |
 |--------|-------|---------|
@@ -119,7 +141,7 @@ Output:
 | Software Efficiency | {1-5} | {gap} |
 
 ## Prioritized Remediation Plan
-{Ordered by carbon impact and implementation effort}
+{Ordered by carbon impact and implementation effort. Note where a change also reduces cost.}
 
 ## AWS Sustainability Tools
 - **Customer Carbon Footprint Tool** — Track emissions in the AWS console
@@ -131,7 +153,7 @@ Output:
 {Concrete actions: quick wins to implement now, architectural changes to plan}
 ```
 
-## Step 8: Offer follow-up
+## Step 9: Offer follow-up
 
 After delivering the assessment, offer:
 
@@ -140,3 +162,12 @@ After delivering the assessment, offer:
 > - Design a scale-to-zero strategy for non-production environments?
 > - Create a resource right-sizing implementation plan?
 > - Evaluate Graviton migration feasibility for your workloads?
+> - Estimate the cost impact with the `pricing-estimate` skill?
+
+## Calibration Guidance
+
+- Frame findings as resource efficiency gains, not blame.
+- Many sustainability improvements also reduce cost. Say so when it applies.
+- Never turn uncertainty into a High Impact finding. Actual utilization needs real data, so recommend Compute Optimizer or CloudWatch metrics under Cannot Determine.
+- Do not manufacture findings for an already efficient workload.
+- Acknowledge strengths. A workload that is already efficient should feel validated, not only criticized.
