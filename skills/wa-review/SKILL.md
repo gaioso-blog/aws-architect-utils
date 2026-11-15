@@ -101,7 +101,7 @@ Output a structured report:
 # Well-Architected Review: {Workload Name}
 
 ## Summary
-- **Date**: {date}
+- **Date**: {today's date, YYYY-MM-DD}
 - **Pillars reviewed**: 6/6
 - **Lens applied**: {lens or "General"}
 - **Findings**: {X} HRI, {Y} MRI, {Z} Improvements, {W} Cannot Determine

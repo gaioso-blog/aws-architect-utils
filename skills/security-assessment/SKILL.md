@@ -146,4 +146,5 @@ After delivering the report, offer to turn the Critical and High findings into o
 - Leave severity blank for Cannot Determine items. Never turn uncertainty into a Critical or High finding.
 - Do not manufacture Critical findings for a well-built workload. A workload with least-privilege roles, encryption everywhere, and centralized logging should mostly produce Medium findings and improvements.
 - Match strictness to the stated compliance scope and data sensitivity.
+- Score a domain only when there is evidence for it. Use `N/D` for domains you cannot assess, and say what is missing.
 - Acknowledge strengths. A mature workload should feel validated, not only criticized.

@@ -163,4 +163,5 @@ After delivering the assessment, offer:
 - Match the effort to the stated requirements. A workload that meets its latency and throughput targets does not need optimization for its own sake.
 - Never turn uncertainty into a Critical finding. Items that need runtime metrics go under Cannot Determine.
 - Do not manufacture findings for a well-tuned workload. Accuracy matters more than alarm.
+- Score a domain only when there is evidence for it. Use `N/D` for domains you cannot assess, and say what is missing.
 - Acknowledge strengths. A workload that is performing well should feel validated, not only criticized.

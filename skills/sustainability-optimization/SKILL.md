@@ -170,4 +170,5 @@ After delivering the assessment, offer:
 - Many sustainability improvements also reduce cost. Say so when it applies.
 - Never turn uncertainty into a High Impact finding. Actual utilization needs real data, so recommend Compute Optimizer or CloudWatch metrics under Cannot Determine.
 - Do not manufacture findings for an already efficient workload.
+- Score a domain only when there is evidence for it. Use `N/D` for domains you cannot assess, and say what is missing.
 - Acknowledge strengths. A workload that is already efficient should feel validated, not only criticized.
