@@ -151,7 +151,7 @@ Documents a decision with context, options evaluated, trade-offs, and impact on 
 > "Create an ADR comparing Aurora Serverless v2 vs RDS Multi-AZ PostgreSQL"
 
 ### `aws-architecture-diagram`: diagrams
-Generates a `.drawio` file with official AWS icons, group boundaries, and labeled edges. It also writes a companion markdown guide with the same name (for example `serverless-api.drawio` + `serverless-api.md`) describing the flow, services, and design decisions. It supports technical and non-technical audience modes.
+Generates a `.drawio` file with official AWS icons, group boundaries, and labeled edges. It also writes a companion markdown guide with the same name (for example `serverless-api.drawio` + `serverless-api.md`) describing the flow, services, and design decisions. It supports technical and non-technical audience modes, and 3D/isometric diagrams on request.
 > "Create a draw.io diagram for a serverless e-commerce backend"
 
 ### `security-assessment`: security
