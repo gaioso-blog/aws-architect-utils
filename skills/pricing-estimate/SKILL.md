@@ -4,7 +4,7 @@ description: "Build an AWS Pricing Calculator estimate for one or more AWS servi
 license: "MIT"
 metadata:
   author: "João Gaioso"
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # AWS Pricing Estimate
@@ -34,6 +34,8 @@ This skill uses the `aws-pricing-calculator` MCP server. Available tools:
 | `validate_estimate` | Dry-run preflight check before exporting |
 | `export_estimate` | Save to calculator.aws and return the shareable URL |
 | `import_estimate` | Load an existing estimate by URL or ID for modification |
+| `get_estimate_cost` | Read the AWS-computed cost of a saved estimate (upfront, monthly, 12-month totals and per-line costs) — **only when the user explicitly asks for the computed cost**; requires Playwright + Chromium |
+| `get_server_info` | Return the server version and capabilities — use when troubleshooting or to check which tools are enabled |
 
 ## Step-by-Step Guide
 
@@ -135,13 +137,37 @@ Present the result to the user:
 | **Services** | {N} line items |
 | **Shareable link** | [Open in AWS Calculator]({shareable_url}) |
 
-### Cost Summary
-| Service | Monthly Estimate |
-|---------|-----------------|
-| {service} | ${cost} |
-| **Total** | **${total}** |
+> The link above opens a fully editable estimate in AWS Pricing Calculator — share it or clone it to adjust configurations. Press **Update estimate** in the calculator to see the totals at current pricing.
+```
 
-> The link above opens a fully editable estimate in AWS Pricing Calculator — share it or clone it to adjust configurations.
+The MCP server does not compute costs locally — `export_estimate` and `build_estimate` return the link, not the dollar amounts. **Never fill in cost figures from memory.** After presenting the link, offer to read the computed costs:
+
+> Want me to read the AWS-computed monthly and 12-month totals for this estimate? It needs Playwright and Chromium installed locally (~150 MB).
+
+### 6. (On request) Read the computed costs
+
+Call this only when the user explicitly asks for the cost figures. Do not call it automatically after `export_estimate` or `build_estimate`.
+
+```
+Tool: get_estimate_cost
+Input: { "estimate_id": "<shareable_url or bare estimate id>" }
+→ returns { upfront_cost, monthly_cost, total_12_months_cost, pricing_as_of, rows, priced_estimate_url }
+```
+
+- The tool re-shares the estimate through the calculator UI, so it saves a **fresh copy under a new id** (`priced_estimate_url`). The original estimate is unchanged. Give the user the new link along with the figures.
+- For ESC estimates, pass the full `pricing.calculator.aws.eu` URL. A bare id is read from the standard calculator.aws.
+- If it returns `cost_available: false`, Playwright or Chromium is missing. Show the user the install commands from the response (`npm install playwright`, `npx playwright install chromium`, `npx playwright install-deps chromium`) and ask before running anything.
+
+Then add the cost summary, citing `pricing_as_of`:
+
+```markdown
+### Cost Summary (AWS-computed, pricing as of {pricing_as_of})
+| Service | Monthly | Upfront |
+|---------|---------|---------|
+| {service} | ${monthly} | ${upfront} |
+| **Total** | **${monthly_cost}** | **${upfront_cost}** |
+
+**12-month total:** ${total_12_months_cost} · [Priced estimate]({priced_estimate_url})
 ```
 
 ## Common Workflows
@@ -152,7 +178,7 @@ Present the result to the user:
 1. Confirm region
 2. Call `get_service_fields` for the service
 3. Call `build_estimate` with the service config
-4. Present the shareable URL + cost summary
+4. Present the shareable URL and offer the computed cost (Step 6)
 
 ### Workflow: Full architecture estimate
 **Goal:** Estimate the total cost of a multi-service architecture
@@ -168,8 +194,9 @@ Present the result to the user:
 **Goal:** Compare On-Demand vs Reserved vs Savings Plan costs for compute
 
 1. Build two estimates side by side — one On-Demand, one Reserved/SP
-2. Export both and present both links with a cost comparison table
-3. Highlight the break-even point and recommendation
+2. Export both and present both links
+3. With the user's agreement, call `get_estimate_cost` on each to get the figures for the comparison table
+4. Highlight the break-even point and recommendation
 
 ### Workflow: Modify an existing estimate
 **Goal:** User provides an existing calculator.aws URL and wants to update it
@@ -184,7 +211,7 @@ Present the result to the user:
 
 1. Build "Current state" estimate with existing configs
 2. Build "Optimized state" estimate with recommended changes
-3. Export both and present a savings comparison:
+3. Export both, then — with the user's agreement — call `get_estimate_cost` on each and present a savings comparison:
 
 ```markdown
 | | Current | Optimized | Savings |
@@ -205,6 +232,7 @@ Present the result to the user:
 - **Group names must not contain `<`, `>`, or `&`** — same restriction
 - **For EC2 Dedicated Hosts** — use service code `ec2Enhancement` with `tenancy: "host"`, not `amazonEc2DedicatedHosts`
 - **For ESC (European Sovereign Cloud)** — use region `eusc-de-east-1` and partition `aws-eusc`. Never mix ESC and standard regions in the same estimate
+- **Never quote dollar amounts that did not come from `get_estimate_cost`** — without it, point the user to the shareable link instead
 
 ## Troubleshooting
 
@@ -223,6 +251,14 @@ Present the result to the user:
 ### `export_estimate` fails pre-save check
 **Cause:** One or more service configs would produce a broken (non-editable/frozen) estimate.
 **Solution:** The error response includes per-service details. Fix the flagged configs and retry. Use `validate_estimate` first to catch issues before the save attempt.
+
+### `get_estimate_cost` returns `cost_available: false`
+**Cause:** Playwright or the Chromium browser is not installed (they are an optional dependency of the MCP server).
+**Solution:** Show the user the install commands returned in the response and ask before running them. Every other tool works without Playwright.
+
+### A tool is missing from the server
+**Cause:** The tool was disabled with `MCP_DISABLED_TOOLS` or the server version is older than expected.
+**Solution:** Call `get_server_info` to check the version and enabled tools.
 
 ### Region not accepted
 **Cause:** The region string doesn't match the expected format for the selected partition.

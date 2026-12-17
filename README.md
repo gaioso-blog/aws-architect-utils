@@ -68,6 +68,7 @@ Na prática: em vez de escrever um prompt longo como "aja como um Solutions Arch
 | **Node.js + npx** | `aws-pricing-calculator` | Baixe em [nodejs.org](https://nodejs.org) |
 | **Python + uv/uvx** | `aws-pricing-api` | Instalação: `curl -LsSf https://astral.sh/uv/install.sh \| sh` |
 | **Credenciais AWS** | `aws-pricing-api` | `~/.aws/credentials` ou variáveis de ambiente. Permissões mínimas: `pricing:*` (cobre `GetProducts`, `DescribeServices`, `ListPriceLists`, `GetPriceListFileUrl`) |
+| **Playwright + Chromium** (opcional) | `pricing-estimate` | Necessário só para ler o custo calculado pela AWS (`get_estimate_cost`). O Kiro mostra os comandos de instalação e pede confirmação antes |
 | [draw.io](https://www.drawio.com) (opcional) | `aws-architecture-diagram` | Necessário apenas para abrir, editar e exportar os arquivos `.drawio` gerados. O app desktop ou a versão web funcionam |
 
 > As skills que não usam preços (revisões, ADRs, segurança etc.) trabalham com as informações que você passa ao Kiro. Elas não fazem varredura na sua conta AWS.
@@ -147,7 +148,7 @@ Procura desperdício, recursos superdimensionados e modelos de preço melhores (
 > "Audite meus custos na AWS e encontre oportunidades de economia"
 
 ### `pricing-estimate`: estimativa com link compartilhável
-Monta uma estimativa no AWS Pricing Calculator para um ou mais serviços, com suporte a multi-região e itens agrupados. Devolve um link `calculator.aws` que você pode abrir, editar e compartilhar.
+Monta uma estimativa no AWS Pricing Calculator para um ou mais serviços, com suporte a multi-região e itens agrupados. Devolve um link `calculator.aws` que você pode abrir, editar e compartilhar. Os valores em dólar só aparecem se você pedir: o Kiro então lê o custo calculado pela própria AWS (requer Playwright + Chromium).
 > "Estime uma arquitetura com 2 instâncias EC2 t3.large, um RDS PostgreSQL Multi-AZ e 500 GB de S3 em us-east-1"
 
 ### `architecture-decision-record`: ADRs
