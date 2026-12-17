@@ -41,7 +41,7 @@ Na prática: em vez de escrever um prompt longo como "aja como um Solutions Arch
 | Servidor | O que fornece |
 |---|---|
 | `aws-pricing-calculator` | Monta estimativas no AWS Pricing Calculator e exporta um link compartilhável `calculator.aws` |
-| `aws-pricing-api` | Dados de preço em tempo real da AWS Price List API |
+| `aws-pricing-api` | Preços unitários oficiais da AWS Price List API, usados pela `cost-optimization-audit` para citar preços com fonte e data |
 
 **Skills (as tarefas que o Kiro sabe executar)**
 
@@ -66,8 +66,8 @@ Na prática: em vez de escrever um prompt longo como "aja como um Solutions Arch
 |---|---|---|
 | [Kiro IDE](https://kiro.dev) | Tudo | Powers são um recurso do Kiro |
 | **Node.js + npx** | `aws-pricing-calculator` | Baixe em [nodejs.org](https://nodejs.org) |
-| **Python + uv/uvx** | `aws-pricing-api` | Instalação: `curl -LsSf https://astral.sh/uv/install.sh \| sh` |
-| **Credenciais AWS** | `aws-pricing-api` | `~/.aws/credentials` ou variáveis de ambiente. Permissões mínimas: `pricing:*` (cobre `GetProducts`, `DescribeServices`, `ListPriceLists`, `GetPriceListFileUrl`) |
+| **Python + uv/uvx** | `aws-pricing-api` (`cost-optimization-audit`) | Instalação: `curl -LsSf https://astral.sh/uv/install.sh \| sh` |
+| **Credenciais AWS** | `aws-pricing-api` (`cost-optimization-audit`) | `~/.aws/credentials` ou variáveis de ambiente. Permissões mínimas: `pricing:*` (cobre `GetProducts`, `DescribeServices`, `ListPriceLists`, `GetPriceListFileUrl`) |
 | **Playwright + Chromium** (opcional) | `pricing-estimate` | Necessário só para ler o custo calculado pela AWS (`get_estimate_cost`). O Kiro mostra os comandos de instalação e pede confirmação antes |
 | [draw.io](https://www.drawio.com) (opcional) | `aws-architecture-diagram` | Necessário apenas para abrir, editar e exportar os arquivos `.drawio` gerados. O app desktop ou a versão web funcionam |
 
@@ -144,7 +144,7 @@ Avalia a carga de trabalho nos 6 pilares (Excelência Operacional, Segurança, C
 > "Faça uma revisão Well-Architected da minha arquitetura: Lambda + API Gateway + DynamoDB, single-AZ"
 
 ### `cost-optimization-audit`: auditoria de custos
-Procura desperdício, recursos superdimensionados e modelos de preço melhores (Reserved Instances, Savings Plans, Spot).
+Procura desperdício, recursos superdimensionados e modelos de preço melhores (Reserved Instances, Savings Plans, Spot). Consulta os preços unitários na AWS Price List API em vez de citá-los de memória. Preços de Spot e Savings Plans não estão nessa API e aparecem como estimativa.
 > "Audite meus custos na AWS e encontre oportunidades de economia"
 
 ### `pricing-estimate`: estimativa com link compartilhável
