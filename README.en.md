@@ -18,6 +18,7 @@ An AWS architecture expert packaged as a **Power** for [Kiro](https://kiro.dev).
 - [Good to know (limitations)](#good-to-know-limitations)
 - [Repository structure](#repository-structure)
 - [Troubleshooting](#troubleshooting)
+- [Credits](#credits)
 - [License and author](#license-and-author)
 
 ## What is a Power?
@@ -213,6 +214,7 @@ aws-architect-utils/
 ├── plugin.json                              # Power manifest, keywords, author, license
 ├── mcp.json                                 # MCP server configuration
 ├── LICENSE                                  # MIT License
+├── THIRD_PARTY_NOTICES.md                   # Provenance and licenses of third-party material
 ├── README.md                                # Documentation (Português)
 ├── README.en.md                             # Documentation (English), this file
 └── skills/
@@ -270,6 +272,16 @@ Some services require fields beyond what the schema marks as required. The `pric
 
 **draw.io icons appear broken or invisible**
 There are two icon patterns in `mxgraph.aws4`: service-level icons require `strokeColor=#ffffff`, while resource-level icons require `strokeColor=none`. Mixing them up causes broken icons. The `aws-architecture-diagram` skill handles this automatically through the icon reference files.
+
+## Credits
+
+Parts of this Power were adapted from open-source projects:
+
+- **`aws-architecture-diagram`**: based on [aws-architecture-diagram-skill](https://github.com/vidanov/aws-architecture-diagram-skill) by Alexey Vidanov (MIT).
+- **Well-Architected skills** (`wa-review`, pillar skills, `architecture-decision-record`, `migration-readiness`): started from AWS's [sample-well-architected-skills-and-steering](https://github.com/aws-samples/sample-well-architected-skills-and-steering) (MIT-0) and were rewritten and extended here.
+- **MCP servers**: [sample-aws-pricing-calculator-mcp](https://github.com/aws-samples/sample-aws-pricing-calculator-mcp) and [aws-pricing-mcp-server](https://github.com/awslabs/mcp/tree/main/src/aws-pricing-mcp-server), run as external dependencies.
+
+Details and license texts are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## License and author
 

@@ -20,6 +20,7 @@ Um especialista em arquitetura AWS empacotado como **Power** para o [Kiro](https
 - [Bom saber (limitações)](#bom-saber-limitações)
 - [Estrutura do repositório](#estrutura-do-repositório)
 - [Solução de problemas](#solução-de-problemas)
+- [Créditos](#créditos)
 - [Licença e autor](#licença-e-autor)
 
 ## O que é um Power?
@@ -210,6 +211,7 @@ aws-architect-utils/
 ├── plugin.json                              # Manifesto do Power, palavras-chave, autor, licença
 ├── mcp.json                                 # Configuração dos servidores MCP
 ├── LICENSE                                  # Licença MIT
+├── THIRD_PARTY_NOTICES.md                   # Origem e licenças de material de terceiros
 ├── README.md                                # Documentação (Português), este arquivo
 ├── README.en.md                             # Documentação (English)
 └── skills/
@@ -267,6 +269,16 @@ Alguns serviços exigem campos além dos marcados como obrigatórios no schema. 
 
 **Os ícones do draw.io aparecem quebrados ou invisíveis**
 Existem dois padrões de ícone no `mxgraph.aws4`: ícones de nível de serviço exigem `strokeColor=#ffffff`, enquanto ícones de nível de recurso exigem `strokeColor=none`. Misturar os dois quebra os ícones. A skill `aws-architecture-diagram` resolve isso automaticamente por meio dos arquivos de referência de ícones.
+
+## Créditos
+
+Parte deste Power foi adaptada de projetos open source:
+
+- **`aws-architecture-diagram`**: baseada na [aws-architecture-diagram-skill](https://github.com/vidanov/aws-architecture-diagram-skill), de Alexey Vidanov (MIT).
+- **Skills Well-Architected** (`wa-review`, skills de pilar, `architecture-decision-record`, `migration-readiness`): partiram do [sample-well-architected-skills-and-steering](https://github.com/aws-samples/sample-well-architected-skills-and-steering) da AWS (MIT-0) e foram reescritas e ampliadas aqui.
+- **Servidores MCP**: [sample-aws-pricing-calculator-mcp](https://github.com/aws-samples/sample-aws-pricing-calculator-mcp) e [aws-pricing-mcp-server](https://github.com/awslabs/mcp/tree/main/src/aws-pricing-mcp-server), executados como dependências externas.
+
+Detalhes e textos de licença em [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Licença e autor
 

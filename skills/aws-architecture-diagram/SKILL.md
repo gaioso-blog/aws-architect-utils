@@ -5,6 +5,9 @@ license: "MIT"
 metadata:
   author: "João Gaioso"
   version: "1.1.0"
+  upstream: "https://github.com/vidanov/aws-architecture-diagram-skill"
+  upstream-ref: "d54bf54"
+  upstream-license: "MIT, Copyright (c) 2026 Alexey Vidanov"
 ---
 
 # AWS Architecture Diagram
